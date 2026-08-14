@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flowboard
 
-## Getting Started
+Supabase와 Next.js로 만든 팀 프로젝트용 Kanban 보드입니다. 보드를 만들면 `할 일`, `진행 중`, `완료` 기본 컬럼이 자동으로 생성되며, 카드를 추가·이동·삭제할 수 있습니다.
 
-First, run the development server:
+## 기술 스택
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Supabase (PostgreSQL)
+- Vercel (배포 예정)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 시작하기
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. 의존성을 설치합니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. 프로젝트 루트에 `.env.local`을 만들고 Supabase 연결 정보를 설정합니다.
 
-To learn more about Next.js, take a look at the following resources:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_KEY
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. 개발 서버를 실행합니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. 브라우저에서 [http://localhost:3000](http://localhost:3000)을 엽니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 주요 기능
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 보드 생성, 조회, 삭제
+- 보드 생성 시 기본 3개 컬럼 자동 생성
+- 동적 라우팅: `/board/[id]`
+- 카드 생성, 삭제
+- 이전/다음 컬럼으로 카드 이동
+- 데이터베이스 외래 키와 `ON DELETE CASCADE`를 사용한 연쇄 삭제
+
+> 학습 목적상 Supabase RLS를 비활성화했습니다. 실제 서비스에서는 RLS를 활성화하고 인증·정책을 반드시 설정하세요.
